@@ -3,6 +3,7 @@ package com.demo.programming.order_service.service;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.demo.programming.order_service.dto.OrderLineItemsDto;
 import com.demo.programming.order_service.dto.OrderRequest;
@@ -18,6 +19,7 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
 
+    @Transactional
     public void placeOrder(OrderRequest orderRequest) {
         // Implementation for placing an order
         Order order = new Order();
